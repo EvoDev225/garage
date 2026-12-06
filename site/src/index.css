@@ -1,0 +1,264 @@
+@import 'tailwindcss';
+
+/* Valeurs par défaut — écrasées au démarrage par config.couleurs */
+:root {
+  --c-noir: #0b0b0b;
+  --c-asphalte: #161616;
+  --c-bitume: #2a2a2a;
+  --c-jaune: #ffd400;
+  --c-pale: #fff3b0;
+  --c-craie: #f3f0e8;
+  --c-gris: #8f8f8f;
+  --c-ardoise: #4a4a4a;
+  --c-blanc: #ffffff;
+  --gouttiere: 20px;
+}
+@media (min-width: 768px) {
+  :root {
+    --gouttiere: 40px;
+  }
+}
+@media (min-width: 1280px) {
+  :root {
+    --gouttiere: 56px;
+  }
+}
+
+@theme {
+  --color-noir: var(--c-noir);
+  --color-asphalte: var(--c-asphalte);
+  --color-bitume: var(--c-bitume);
+  --color-jaune: var(--c-jaune);
+  --color-pale: var(--c-pale);
+  --color-craie: var(--c-craie);
+  --color-gris: var(--c-gris);
+  --color-ardoise: var(--c-ardoise);
+  --color-blanc: var(--c-blanc);
+
+  --font-sans: 'Manrope', 'Segoe UI', Arial, sans-serif;
+  --font-titre: 'Big Shoulders Display', 'Arial Narrow', Impact, sans-serif;
+}
+
+@layer base {
+  html {
+    background: var(--c-noir);
+    scroll-behavior: smooth;
+    scroll-padding-top: 76px;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--c-noir);
+    color: var(--c-blanc);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--c-jaune);
+    color: var(--c-noir);
+  }
+  img {
+    display: block;
+    max-width: 100%;
+  }
+  :focus-visible {
+    outline: 3px solid var(--c-jaune);
+    outline-offset: 3px;
+  }
+  .fond-jaune :focus-visible,
+  .fond-craie :focus-visible {
+    outline-color: var(--c-noir);
+  }
+}
+
+@layer components {
+  .gouttiere {
+    padding-left: var(--gouttiere);
+    padding-right: var(--gouttiere);
+  }
+  .t-titre {
+    font-family: var(--font-titre);
+    font-weight: 900;
+    line-height: 0.86;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+  }
+  .t-label {
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    line-height: 1.2;
+  }
+
+  /* Boutons francs : angle droit + ombre dure décalée */
+  .btn {
+    --ombre: var(--c-noir);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px 24px;
+    font-size: 14.5px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    border: 2px solid var(--c-noir);
+    box-shadow: 5px 5px 0 var(--ombre);
+    transition:
+      transform 0.18s cubic-bezier(0.4, 0, 0.2, 1),
+      box-shadow 0.18s cubic-bezier(0.4, 0, 0.2, 1),
+      background-color 0.18s;
+    white-space: nowrap;
+  }
+  .btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0 var(--ombre);
+  }
+  .btn:active {
+    transform: translate(5px, 5px);
+    box-shadow: 0 0 0 var(--ombre);
+  }
+  .btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+    transform: none;
+    box-shadow: 5px 5px 0 var(--ombre);
+  }
+  .btn-jaune {
+    background: var(--c-jaune);
+    color: var(--c-noir);
+  }
+  .btn-noir {
+    background: var(--c-noir);
+    color: var(--c-blanc);
+    border-color: var(--c-noir);
+  }
+  .btn-blanc {
+    background: var(--c-blanc);
+    color: var(--c-noir);
+  }
+  /* sur fond noir : ombre jaune, bord jaune */
+  .sur-noir {
+    --ombre: var(--c-jaune);
+    border-color: var(--c-jaune);
+  }
+
+  /* Puces de choix du formulaire */
+  .puce {
+    padding: 11px 16px;
+    font-size: 14px;
+    font-weight: 700;
+    border: 2px solid var(--c-noir);
+    background: transparent;
+    color: var(--c-noir);
+    transition:
+      background-color 0.15s,
+      color 0.15s,
+      transform 0.15s;
+  }
+  .puce:hover {
+    background: rgb(11 11 11 / 0.08);
+  }
+  .puce[aria-pressed='true'] {
+    background: var(--c-noir);
+    color: var(--c-jaune);
+  }
+  .champ {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 15px;
+    font-weight: 600;
+    border: 2px solid var(--c-noir);
+    background: var(--c-blanc);
+    color: var(--c-noir);
+    border-radius: 0;
+  }
+  .champ::placeholder {
+    color: #7a7a7a;
+    font-weight: 500;
+  }
+
+  /* Bande « danger » jaune et noire */
+  .danger {
+    height: 12px;
+    background: repeating-linear-gradient(-45deg, var(--c-jaune) 0 16px, var(--c-noir) 16px 32px);
+  }
+
+  /* Pointillés de la ligne jaune (verticaux) qui défilent comme vus d'une voiture */
+  .pointilles-v {
+    background-image: linear-gradient(to bottom, var(--c-jaune) 0 62%, transparent 62% 100%);
+    background-size: 100% 104px;
+    animation: rouler-v 1.6s linear infinite;
+  }
+  .pointilles-h {
+    background-image: linear-gradient(to right, var(--c-jaune) 0 62%, transparent 62% 100%);
+    background-size: 104px 100%;
+    animation: rouler-h 1.6s linear infinite;
+  }
+
+  .grain {
+    position: relative;
+  }
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.07;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+@keyframes rouler-v {
+  to {
+    background-position: 0 104px;
+  }
+}
+@keyframes rouler-h {
+  to {
+    background-position: -104px 0;
+  }
+}
+
+/* Bandeau qui défile */
+@keyframes defile {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.defile {
+  animation: defile 38s linear infinite;
+}
+
+@keyframes clignote {
+  50% {
+    opacity: 0.25;
+  }
+}
+.clignote {
+  animation: clignote 1.4s steps(1) infinite;
+}
+
+.sans-barre {
+  scrollbar-width: none;
+}
+.sans-barre::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

@@ -1,0 +1,7 @@
+node_modules/
+site/node_modules/
+site/dist/
+captures/tiktok/film/
+captures/tiktok/rendu/
+videos/
+captures/tiktok/

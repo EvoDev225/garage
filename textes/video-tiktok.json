@@ -1,0 +1,108 @@
+{
+  "url": "http://localhost:4393",
+  "demo": "Site de démonstration · entreprise fictive",
+  "laptop": {
+    "out": "../videos/tiktok-site9-garage-ordi.mp4",
+    "duration": 60,
+    "timing": {
+      "hookEnd": 5.0,
+      "scrollEnd": 51.5,
+      "offer": 52.1,
+      "cta": 56.0
+    },
+    "hook": [
+      "Tu crois qu'une auto-école",
+      "peut avoir un site pareil ?"
+    ],
+    "thumb": {
+      "out": "../videos/miniature-site9-garage-ordi.png",
+      "at": 5.5,
+      "lines": [
+        "Ton site",
+        "auto-école",
+        "& garage"
+      ]
+    },
+    "offer": {
+      "kicker": "L'offre",
+      "big": [
+        "Prêt en",
+        "5 jours"
+      ],
+      "points": [
+        "Version ordinateur + téléphone",
+        "Inscription ou devis en 1 message",
+        "Tes formules, tes photos, ton nom"
+      ],
+      "note": "Infos en commentaire"
+    },
+    "cta": {
+      "big": [
+        "Écris",
+        "« SITE »"
+      ],
+      "sub": "en commentaire",
+      "pill": "Je te réponds en privé",
+      "icon": "comment"
+    },
+    "slides": [
+      {
+        "out": "../captures/tiktok/ordi-01-accueil.png",
+        "at": 5.5,
+        "lines": [
+          "Ton site",
+          "auto-école",
+          "& garage"
+        ]
+      },
+      {
+        "out": "../captures/tiktok/ordi-02-formules.png",
+        "at": 12.6,
+        "lines": [
+          "Tes formules",
+          "en vitrine"
+        ]
+      },
+      {
+        "out": "../captures/tiktok/ordi-03-parcours.png",
+        "at": 16.8,
+        "lines": [
+          "Le parcours",
+          "du permis"
+        ]
+      },
+      {
+        "out": "../captures/tiktok/ordi-04-garage.png",
+        "at": 24.5,
+        "lines": [
+          "Tes prestations",
+          "à cocher"
+        ]
+      },
+      {
+        "out": "../captures/tiktok/ordi-05-demande.png",
+        "at": 31.0,
+        "lines": [
+          "Inscription",
+          "ou devis",
+          "en 1 message"
+        ]
+      },
+      {
+        "out": "../captures/tiktok/ordi-06-avis.png",
+        "at": 36.2,
+        "lines": [
+          "Tes clients",
+          "en parlent"
+        ]
+      },
+      {
+        "out": "../captures/tiktok/ordi-07-contact.png",
+        "at": 58.5,
+        "lines": [
+          " "
+        ]
+      }
+    ]
+  }
+}
