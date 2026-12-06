@@ -68,7 +68,7 @@ export default function Garage() {
         </ul>
 
         {/* 3 étapes */}
-        <div className="mt-16 grid gap-px border-2 border-jaune bg-jaune md:mt-20 md:grid-cols-[repeat(3,1fr)_auto]">
+        <div className="mt-16 grid gap-px border-2 border-jaune bg-jaune md:mt-20 md:grid-cols-3 lg:grid-cols-[repeat(3,minmax(0,1fr))_auto]">
           {g.etapes.map((s, i) => (
             <Reveal key={s.titre} delay={i * 0.08} className="flex gap-4 bg-noir p-5 md:p-7">
               <span className="t-titre text-[64px] leading-[0.8] text-jaune md:text-[80px]">{i + 1}</span>
@@ -81,7 +81,7 @@ export default function Garage() {
           <button
             type="button"
             onClick={() => allerALaDemande('garage')}
-            className="group flex items-center justify-center gap-3 bg-jaune px-8 py-6 text-[15px] font-extrabold text-noir"
+            className="group flex items-center justify-center gap-3 bg-jaune px-8 py-6 text-[15px] font-extrabold text-noir md:col-span-3 lg:col-span-1"
           >
             Demander un devis
             <Fleche size={18} className="transition-transform group-hover:translate-x-1" />

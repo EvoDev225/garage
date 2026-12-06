@@ -27,7 +27,7 @@ export default function Hero() {
   const largeur = (cote) => (!ordi || !survol ? 1 : survol === cote ? 1.38 : 1)
 
   return (
-    <section id="haut" className="relative flex h-[calc(100svh-94px)] min-h-[560px] lg:h-[100svh] flex-col overflow-hidden bg-noir md:min-h-[600px] md:flex-row" aria-label="Accueil">
+    <section id="haut" className="relative flex min-h-[calc(100svh-94px)] flex-col overflow-hidden bg-noir md:h-[calc(100svh-94px)] md:min-h-[600px] md:flex-row lg:h-[100svh]" aria-label="Accueil">
       <Moitie
         cote="ecole"
         d={h.ecole}
@@ -80,7 +80,7 @@ function Moitie({ cote, d, ordi, grow, onSurvol, onClic }) {
 
   return (
     <motion.div
-      className="relative min-h-0 flex-1 overflow-hidden"
+      className="relative flex-1 overflow-hidden md:min-h-0"
       style={{ flexGrow: grow, transition: 'flex-grow 0.75s cubic-bezier(0.16,1,0.3,1)' }}
       initial={{ clipPath: ferme }}
       animate={{ clipPath: 'inset(0% 0% 0% 0%)' }}
@@ -100,7 +100,7 @@ function Moitie({ cote, d, ordi, grow, onSurvol, onClic }) {
       {/* voile pour la lisibilité : sombre en bas, léger en haut */}
       <div className="grain absolute inset-0 bg-[linear-gradient(to_top,rgb(11_11_11/0.94)_0%,rgb(11_11_11/0.62)_46%,rgb(11_11_11/0.28)_100%)]" />
 
-      <div className={`relative flex h-full flex-col justify-end gouttiere pb-7 md:pb-12 ${gauche ? 'pt-[78px]' : 'pt-6'} md:pt-[90px]`}>
+      <div className={`relative flex h-full flex-col justify-end gouttiere pb-7 md:pb-12 ${gauche ? 'pt-[92px]' : 'pt-6'} md:pt-[90px]`}>
         <motion.p
           className="t-label flex items-center gap-3 text-jaune"
           initial={{ opacity: 0, x: gauche ? -20 : 20 }}

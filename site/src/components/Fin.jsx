@@ -68,8 +68,9 @@ export function Footer() {
       </div>
 
       {/* Mot-symbole sur toute la largeur, coupé par la ligne jaune */}
-      <div className="relative mt-12 overflow-hidden md:mt-16" aria-hidden="true">
-        <p className="t-titre gouttiere flex justify-between text-[23vw] leading-[0.78] text-jaune select-none">
+      <div className="gouttiere relative mt-12 overflow-hidden [container-type:inline-size] md:mt-16" aria-hidden="true">
+        {/* taille calée sur la largeur du conteneur : le mot tient toujours, centré */}
+        <p className="t-titre flex justify-center gap-[0.2em] text-[21cqw] leading-[0.78] whitespace-nowrap text-jaune select-none">
           {config.marque.motSymbole.map((m) => (
             <span key={m}>{m}</span>
           ))}

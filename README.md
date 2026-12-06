@@ -32,7 +32,7 @@ Build statique (pour Vercel à la demande) : `npm run build` → `site/dist/`.
 - Avis filtrables (tout / auto-école / garage), infos pratiques (horaires avec le jour en cours et « Ouvert maintenant », carte adresse jaune avec repère, itinéraire), FAQ, bloc final jaune, pied de page avec « LIGNE JAUNE » sur toute la largeur.
 - Badge « Site de démonstration » : barre de navigation (ordinateur), menu mobile, barre du bas sur téléphone, pied de page. Barre « Appeler » + « Inscription / devis » en bas sur téléphone.
 
-Contrôles faits : 360, 375, 390 et 1440 px sans défilement horizontal, aucune erreur console, aucun prix chiffré, badge démo visible, aucun visage reconnaissable ni logo de marque, aucun vrai nom de rue, parcours d'inscription et de devis testés jusqu'au lien WhatsApp, prefers-reduced-motion respecté (MotionConfig « user », bandeau, pointillés et clignotements coupés), `npm run build` sans erreur.
+Contrôles faits : 320, 360, 375, 390, 768, 1024 et 1440 px sans défilement horizontal, aucune erreur console, aucun prix chiffré, badge démo visible, aucun visage reconnaissable ni logo de marque, aucun vrai nom de rue, parcours d'inscription et de devis testés jusqu'au lien WhatsApp, prefers-reduced-motion respecté (MotionConfig « user », bandeau, pointillés et clignotements coupés), `npm run build` sans erreur.
 
 ## Captures
 
